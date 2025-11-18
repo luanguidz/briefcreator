@@ -2,57 +2,90 @@ const plans = [
   {
     name: "Starter",
     price: "R$ 79/mês",
-    description: "Ideal para freelancers e consultores.",
+    description: "Para profissionais independentes que precisam de agilidade.",
+    cta: "Começar agora",
     features: [
       "Briefings ilimitados",
-      "2 espaços de cliente",
+      "2 espaços de clientes",
       "Exportação em PDF"
     ]
   },
   {
     name: "Studio",
     price: "R$ 249/mês",
-    description: "Para agências em crescimento.",
+    description: "O pacote completo para squads e agências em crescimento.",
+    highlight: "Mais popular",
+    cta: "Experimentar grátis",
     features: [
-      "10 espaços de cliente",
-      "Aprovações colaborativas",
-      "Integração CRM"
+      "10 espaços de clientes",
+      "Aprovação colaborativa",
+      "Integração CRM & Slack",
+      "Modelos personalizados"
     ]
   },
   {
     name: "Enterprise",
     price: "Fale com vendas",
-    description: "Escala com compliance e suporte dedicado.",
+    description: "Recursos avançados, governança e suporte dedicado.",
+    cta: "Falar com vendas",
     features: [
       "Onboarding assistido",
-      "SSO e SCIM",
-      "Treinamento customizado"
+      "SSO, SCIM e auditoria",
+      "Ambiente dedicado",
+      "SLA 99,9%"
     ]
   }
 ];
 
 const Pricing = () => (
-  <section id="planos" style={{ padding: "4rem 0", background: "white" }}>
-    <div className="container">
-      <div style={{ textAlign: "center", marginBottom: "3rem" }}>
-        <h2 style={{ fontSize: "2.25rem", marginBottom: "0.75rem" }}>Planos flexíveis para seu time</h2>
-        <p style={{ color: "#475569" }}>Teste por 14 dias grátis. Cancele quando quiser.</p>
+  <section id="pricing" className="section">
+    <div className="container" style={{ display: "grid", gap: "3rem" }}>
+      <div style={{ textAlign: "center" }}>
+        <span className="badge" style={{ justifyContent: "center", marginBottom: "1.5rem" }}>
+          Teste gratuito por 14 dias
+        </span>
+        <h2 className="headline" style={{ fontSize: "clamp(2.25rem, 4vw, 3rem)", marginBottom: "1rem" }}>
+          Planos flexíveis para cada estágio da sua operação
+        </h2>
+        <p className="subheadline" style={{ margin: "0 auto", maxWidth: "40rem" }}>
+          Cancele quando quiser. Descontos progressivos para times com mais de 20 lugares.
+        </p>
       </div>
-      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
+      <div className="pricing-grid">
         {plans.map((plan) => (
-          <div key={plan.name} className="card" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-            <h3>{plan.name}</h3>
-            <strong style={{ fontSize: "1.5rem" }}>{plan.price}</strong>
-            <p style={{ color: "#475569", minHeight: "3rem" }}>{plan.description}</p>
-            <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "0.5rem", color: "#1e293b" }}>
+          <article
+            key={plan.name}
+            className={`pricing-card${plan.highlight ? " pricing-card--highlight" : ""}`}
+            style={plan.highlight ? { color: "white" } : undefined}
+          >
+            {plan.highlight && (
+              <span
+                style={{
+                  alignSelf: "flex-start",
+                  background: "rgba(255,255,255,0.2)",
+                  color: "white",
+                  padding: "0.4rem 1rem",
+                  borderRadius: "999px",
+                  fontWeight: 600
+                }}
+              >
+                {plan.highlight}
+              </span>
+            )}
+            <div>
+              <h3 style={{ margin: 0 }}>{plan.name}</h3>
+              <p style={{ fontSize: "2rem", fontWeight: 700, margin: "0.75rem 0" }}>{plan.price}</p>
+              <p style={{ margin: 0, color: plan.highlight ? "rgba(255,255,255,0.85)" : "#475569" }}>{plan.description}</p>
+            </div>
+            <ul style={{ color: plan.highlight ? "rgba(255,255,255,0.95)" : "#1e293b" }}>
               {plan.features.map((feature) => (
                 <li key={feature}>• {feature}</li>
               ))}
             </ul>
-            <button className="btn" style={{ marginTop: "auto" }}>
-              Começar
+            <button className="btn" style={plan.highlight ? { background: "white", color: "#1d4ed8" } : undefined}>
+              {plan.cta}
             </button>
-          </div>
+          </article>
         ))}
       </div>
     </div>
