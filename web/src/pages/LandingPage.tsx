@@ -8,6 +8,8 @@ import FAQ from "../components/FAQ";
 import CTASection from "../components/CTASection";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import HomeNavigation from "../components/HomeNavigation";
+import ProductShowcase from "../components/ProductShowcase";
 
 const LandingPage = () => {
   return (
@@ -16,8 +18,10 @@ const LandingPage = () => {
       <main>
         <Hero />
         <Stats />
+        <HomeNavigation />
         <FeatureGrid />
         <Workflow />
+        <ProductShowcase />
         <Testimonials />
         <Pricing />
         <FAQ />
